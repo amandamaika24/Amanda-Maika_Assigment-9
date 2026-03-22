@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Map - WebGIS Transportasi Jakarta</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="map.html">Map</a>
+  </nav>
+
+  <div class="container">
+
+    <div class="card">
+      <h1>Peta Transportasi Jakarta</h1>
+      <p><i>Peta interaktif jaringan transportasi umum DKI Jakarta</i></p>
+    </div>
+
+    <div class="card">
+      <h2>Filter Transportasi</h2>
+      <div class="filter">
+        <label><input type="checkbox" checked> Transjakarta (TJ)</label>
+        <label><input type="checkbox" checked> MRT</label>
+        <label><input type="checkbox" checked> LRT</label>
+        <label><input type="checkbox" checked> KRL</label>
+      </div>
+
+      <div id="map"></div>
+    </div>
+
+  </div>
+
+  <footer>
+    v.1.0.0 &copy; Copyright 2026 &mdash; WebGIS Transportasi Jakarta
+  </footer>
+
+  <script>
+    var map = L.map('map').setView([-6.2088, 106.8456], 11);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var stasiun = [
+      { nama: "Halte TJ Harmoni",    lat: -6.1666, lng: 106.8129, tipe: "TJ"  },
+      { nama: "Halte TJ Blok M",     lat: -6.2441, lng: 106.7988, tipe: "TJ"  },
+      { nama: "MRT Lebak Bulus",     lat: -6.2895, lng: 106.7742, tipe: "MRT" },
+      { nama: "MRT Bundaran HI",     lat: -6.1951, lng: 106.8228, tipe: "MRT" },
+      { nama: "MRT Dukuh Atas",      lat: -6.2008, lng: 106.8231, tipe: "MRT" },
+      { nama: "LRT Kelapa Gading",   lat: -6.1573, lng: 106.9009, tipe: "LRT" },
+      { nama: "LRT Velodrome",       lat: -6.1912, lng: 106.8878, tipe: "LRT" },
+      { nama: "KRL Gambir",          lat: -6.1762, lng: 106.8317, tipe: "KRL" },
+      { nama: "KRL Manggarai",       lat: -6.2141, lng: 106.8506, tipe: "KRL" },
+      { nama: "KRL Tanah Abang",     lat: -6.1881, lng: 106.8138, tipe: "KRL" },
+    ];
+
+    var warna = {
+      TJ:  "#e74c3c",
+      MRT: "#2980b9",
+      LRT: "#27ae60",
+      KRL: "#8e44ad"
+    };
+
+    stasiun.forEach(function(s) {
+      L.circleMarker([s.lat, s.lng], {
+        radius: 7,
+        fillColor: warna[s.tipe],
+        color: "#fff",
+        weight: 2,
+        fillOpacity: 0.9
+      }).addTo(map).bindPopup("<b>" + s.nama + "</b><br>Tipe: " + s.tipe);
+    });
+  </script>
+
+</body>
+</html>
